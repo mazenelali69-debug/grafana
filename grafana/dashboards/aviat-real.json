@@ -1,0 +1,47 @@
+﻿{
+  "id": null,
+  "uid": "aviat-clean",
+  "title": "AVIAT REAL TRAFFIC",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "RX Mbps",
+      "gridPos": { "h": 10, "w": 24, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(ifHCInOctets{instance=\"155.15.59.4\"}[1m]) * 8 / 1000000",
+          "legendFormat": "{{ifName}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "Mbps"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "TX Mbps",
+      "gridPos": { "h": 10, "w": 24, "x": 0, "y": 10 },
+      "targets": [
+        {
+          "refId": "B",
+          "expr": "rate(ifHCOutOctets{instance=\"155.15.59.4\"}[1m]) * 8 / 1000000",
+          "legendFormat": "{{ifName}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "Mbps"
+        }
+      }
+    }
+  ]
+}
