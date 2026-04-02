@@ -11,3 +11,5 @@ backup-*/
 
 # Debug
 *-debug.log
+grafana/data/
+prometheus/data/
