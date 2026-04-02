@@ -1,0 +1,30 @@
+﻿groups:
+- name: noc-alerts
+  rules:
+
+  - alert: ServiceDown
+    expr: probe_success == 0
+    for: 30s
+    labels:
+      severity: critical
+    annotations:
+      summary: "Service DOWN"
+      description: "{{ \.service }} is DOWN ({{ \.instance }})"
+
+  - alert: HighLatency
+    expr: avg_over_time(probe_duration_seconds[1m]) * 1000 > 100
+    for: 1m
+    labels:
+      severity: warning
+    annotations:
+      summary: "High Latency"
+      description: "{{ \.service }} latency > 100ms"
+
+  - alert: PacketLoss
+    expr: (1 - probe_success) > 0
+    for: 1m
+    labels:
+      severity: warning
+    annotations:
+      summary: "Packet Loss"
+      description: "{{ \.service }} has packet loss"

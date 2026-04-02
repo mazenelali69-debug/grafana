@@ -1,7 +1,13 @@
-﻿*.zip
-snmp-fresh/
-grafana/bin/data/
-grafana/data/
-grafana/log/
-prometheus/data/
-backup/
+﻿# Logs
+*.log
+
+# Prometheus backups
+prometheus/*.bak*
+prometheus/*.backup*
+prometheus/*.broken*
+
+# Temp backups
+backup-*/
+
+# Debug
+*-debug.log

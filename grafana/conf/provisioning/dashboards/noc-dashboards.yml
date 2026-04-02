@@ -1,0 +1,11 @@
+﻿apiVersion: 1
+
+providers:
+  - name: 'NOC Dashboards'
+    orgId: 1
+    folder: ''
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 5
+    options:
+      path: C:/noc-stack/grafana/dashboards

@@ -1,0 +1,1940 @@
+﻿{
+    "annotations":  {
+                        "list":  [
+
+                                 ]
+                    },
+    "editable":  true,
+    "fiscalYearStartMonth":  0,
+    "graphTooltip":  0,
+    "id":  null,
+    "links":  [
+
+              ],
+    "liveNow":  false,
+    "panels":  [
+                   {
+                       "gridPos":  {
+                                       "y":  0,
+                                       "w":  24,
+                                       "x":  0,
+                                       "h":  3
+                                   },
+                       "id":  1,
+                       "options":  {
+                                       "content":  "# NoComment Network — Gauge Service NOC\nCore-first visibility with **status + latency + loss + jitter**",
+                                       "mode":  "markdown"
+                                   },
+                       "title":  "Header",
+                       "type":  "text"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "prometheus"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "red"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  3,
+                                                                                                 "color":  "yellow"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  5,
+                                                                                                 "color":  "green"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           },
+                                                            "unit":  "none",
+                                                            "decimals":  0
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  3,
+                                       "w":  6,
+                                       "x":  0,
+                                       "h":  4
+                                   },
+                       "id":  2,
+                       "options":  {
+                                       "reduceOptions":  {
+                                                             "values":  false,
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  ""
+                                                         },
+                                       "sizing":  "auto",
+                                       "minVizWidth":  0,
+                                       "showThresholdLabels":  false,
+                                       "minVizHeight":  10,
+                                       "showThresholdMarkers":  true,
+                                       "orientation":  "horizontal"
+                                   },
+                       "targets":  [
+                                       {
+                                           "expr":  "sum(probe_success{job=\"service-health\"})",
+                                           "editorMode":  "code",
+                                           "instant":  true,
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "prometheus"
+                                                          },
+                                           "refId":  "A",
+                                           "legendFormat":  "__auto",
+                                           "range":  false
+                                       }
+                                   ],
+                       "title":  "SERVICES UP",
+                       "type":  "gauge"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "prometheus"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "green"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  1,
+                                                                                                 "color":  "yellow"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  2,
+                                                                                                 "color":  "red"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           },
+                                                            "unit":  "none",
+                                                            "decimals":  0
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  3,
+                                       "w":  6,
+                                       "x":  6,
+                                       "h":  4
+                                   },
+                       "id":  3,
+                       "options":  {
+                                       "reduceOptions":  {
+                                                             "values":  false,
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  ""
+                                                         },
+                                       "sizing":  "auto",
+                                       "minVizWidth":  0,
+                                       "showThresholdLabels":  false,
+                                       "minVizHeight":  10,
+                                       "showThresholdMarkers":  true,
+                                       "orientation":  "horizontal"
+                                   },
+                       "targets":  [
+                                       {
+                                           "expr":  "count(probe_success{job=\"service-health\"}) - sum(probe_success{job=\"service-health\"})",
+                                           "editorMode":  "code",
+                                           "instant":  true,
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "prometheus"
+                                                          },
+                                           "refId":  "A",
+                                           "legendFormat":  "__auto",
+                                           "range":  false
+                                       }
+                                   ],
+                       "title":  "SERVICES DOWN",
+                       "type":  "gauge"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "prometheus"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "green"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  30,
+                                                                                                 "color":  "yellow"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  80,
+                                                                                                 "color":  "red"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           },
+                                                            "unit":  "ms",
+                                                            "decimals":  1
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  3,
+                                       "w":  6,
+                                       "x":  12,
+                                       "h":  4
+                                   },
+                       "id":  4,
+                       "options":  {
+                                       "reduceOptions":  {
+                                                             "values":  false,
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  ""
+                                                         },
+                                       "sizing":  "auto",
+                                       "minVizWidth":  0,
+                                       "showThresholdLabels":  false,
+                                       "minVizHeight":  10,
+                                       "showThresholdMarkers":  true,
+                                       "orientation":  "horizontal"
+                                   },
+                       "targets":  [
+                                       {
+                                           "expr":  "avg(probe_duration_seconds{job=\"service-health\"}) * 1000",
+                                           "editorMode":  "code",
+                                           "instant":  true,
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "prometheus"
+                                                          },
+                                           "refId":  "A",
+                                           "legendFormat":  "__auto",
+                                           "range":  false
+                                       }
+                                   ],
+                       "title":  "AVG LATENCY",
+                       "type":  "gauge"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "prometheus"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "green"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  1,
+                                                                                                 "color":  "yellow"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  5,
+                                                                                                 "color":  "red"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           },
+                                                            "unit":  "percent",
+                                                            "decimals":  1
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  3,
+                                       "w":  6,
+                                       "x":  18,
+                                       "h":  4
+                                   },
+                       "id":  5,
+                       "options":  {
+                                       "reduceOptions":  {
+                                                             "values":  false,
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  ""
+                                                         },
+                                       "sizing":  "auto",
+                                       "minVizWidth":  0,
+                                       "showThresholdLabels":  false,
+                                       "minVizHeight":  10,
+                                       "showThresholdMarkers":  true,
+                                       "orientation":  "horizontal"
+                                   },
+                       "targets":  [
+                                       {
+                                           "expr":  "avg((1 - probe_success{job=\"service-health\"}) * 100)",
+                                           "editorMode":  "code",
+                                           "instant":  true,
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "prometheus"
+                                                          },
+                                           "refId":  "A",
+                                           "legendFormat":  "__auto",
+                                           "range":  false
+                                       }
+                                   ],
+                       "title":  "AVG LOSS",
+                       "type":  "gauge"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "prometheus"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "unit":  "none",
+                                                            "decimals":  0,
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "red"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  1,
+                                                                                                 "color":  "green"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           },
+                                                            "mappings":  [
+                                                                             {
+                                                                                 "options":  {
+                                                                                                 "1":  {
+                                                                                                           "text":  "UP",
+                                                                                                           "color":  "green"
+                                                                                                       },
+                                                                                                 "0":  {
+                                                                                                           "text":  "DOWN",
+                                                                                                           "color":  "red"
+                                                                                                       }
+                                                                                             },
+                                                                                 "type":  "value"
+                                                                             }
+                                                                         ]
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  8,
+                                       "w":  4,
+                                       "x":  0,
+                                       "h":  4
+                                   },
+                       "id":  6,
+                       "options":  {
+                                       "textMode":  "value",
+                                       "wideLayout":  true,
+                                       "graphMode":  "none",
+                                       "reduceOptions":  {
+                                                             "values":  false,
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  ""
+                                                         },
+                                       "justifyMode":  "center",
+                                       "orientation":  "auto",
+                                       "colorMode":  "background"
+                                   },
+                       "targets":  [
+                                       {
+                                           "expr":  "probe_success{job=\"service-health\",service=\"Gateway\"}",
+                                           "editorMode":  "code",
+                                           "instant":  true,
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "prometheus"
+                                                          },
+                                           "refId":  "A",
+                                           "legendFormat":  "__auto",
+                                           "range":  false
+                                       }
+                                   ],
+                       "title":  "Gateway",
+                       "type":  "stat"
+                   },
+                   {
+                       "gridPos":  {
+                                       "y":  12,
+                                       "w":  4,
+                                       "x":  0,
+                                       "h":  2
+                                   },
+                       "id":  7,
+                       "options":  {
+                                       "content":  "**IP:** 155.15.59.1",
+                                       "mode":  "markdown"
+                                   },
+                       "title":  "Gateway IP",
+                       "type":  "text"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "prometheus"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "green"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  30,
+                                                                                                 "color":  "yellow"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  80,
+                                                                                                 "color":  "red"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           },
+                                                            "unit":  "ms",
+                                                            "decimals":  1
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  14,
+                                       "w":  4,
+                                       "x":  0,
+                                       "h":  4
+                                   },
+                       "id":  8,
+                       "options":  {
+                                       "reduceOptions":  {
+                                                             "values":  false,
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  ""
+                                                         },
+                                       "sizing":  "auto",
+                                       "minVizWidth":  0,
+                                       "showThresholdLabels":  false,
+                                       "minVizHeight":  10,
+                                       "showThresholdMarkers":  true,
+                                       "orientation":  "horizontal"
+                                   },
+                       "targets":  [
+                                       {
+                                           "expr":  "probe_duration_seconds{job=\"service-health\",service=\"Gateway\"} * 1000",
+                                           "editorMode":  "code",
+                                           "instant":  true,
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "prometheus"
+                                                          },
+                                           "refId":  "A",
+                                           "legendFormat":  "__auto",
+                                           "range":  false
+                                       }
+                                   ],
+                       "title":  "Gateway LATENCY",
+                       "type":  "gauge"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "prometheus"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "green"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  1,
+                                                                                                 "color":  "yellow"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  5,
+                                                                                                 "color":  "red"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           },
+                                                            "unit":  "percent",
+                                                            "decimals":  1
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  18,
+                                       "w":  4,
+                                       "x":  0,
+                                       "h":  4
+                                   },
+                       "id":  9,
+                       "options":  {
+                                       "reduceOptions":  {
+                                                             "values":  false,
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  ""
+                                                         },
+                                       "sizing":  "auto",
+                                       "minVizWidth":  0,
+                                       "showThresholdLabels":  false,
+                                       "minVizHeight":  10,
+                                       "showThresholdMarkers":  true,
+                                       "orientation":  "horizontal"
+                                   },
+                       "targets":  [
+                                       {
+                                           "expr":  "(1 - probe_success{job=\"service-health\",service=\"Gateway\"}) * 100",
+                                           "editorMode":  "code",
+                                           "instant":  true,
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "prometheus"
+                                                          },
+                                           "refId":  "A",
+                                           "legendFormat":  "__auto",
+                                           "range":  false
+                                       }
+                                   ],
+                       "title":  "Gateway LOSS",
+                       "type":  "gauge"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "prometheus"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "green"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  10,
+                                                                                                 "color":  "yellow"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  25,
+                                                                                                 "color":  "red"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           },
+                                                            "unit":  "ms",
+                                                            "decimals":  1
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  22,
+                                       "w":  4,
+                                       "x":  0,
+                                       "h":  4
+                                   },
+                       "id":  10,
+                       "options":  {
+                                       "reduceOptions":  {
+                                                             "values":  false,
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  ""
+                                                         },
+                                       "sizing":  "auto",
+                                       "minVizWidth":  0,
+                                       "showThresholdLabels":  false,
+                                       "minVizHeight":  10,
+                                       "showThresholdMarkers":  true,
+                                       "orientation":  "horizontal"
+                                   },
+                       "targets":  [
+                                       {
+                                           "expr":  "stddev_over_time(probe_duration_seconds{job=\"service-health\",service=\"Gateway\"}[1m]) * 1000",
+                                           "editorMode":  "code",
+                                           "instant":  true,
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "prometheus"
+                                                          },
+                                           "refId":  "A",
+                                           "legendFormat":  "__auto",
+                                           "range":  false
+                                       }
+                                   ],
+                       "title":  "Gateway JITTER",
+                       "type":  "gauge"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "prometheus"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "unit":  "none",
+                                                            "decimals":  0,
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "red"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  1,
+                                                                                                 "color":  "green"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           },
+                                                            "mappings":  [
+                                                                             {
+                                                                                 "options":  {
+                                                                                                 "1":  {
+                                                                                                           "text":  "UP",
+                                                                                                           "color":  "green"
+                                                                                                       },
+                                                                                                 "0":  {
+                                                                                                           "text":  "DOWN",
+                                                                                                           "color":  "red"
+                                                                                                       }
+                                                                                             },
+                                                                                 "type":  "value"
+                                                                             }
+                                                                         ]
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  8,
+                                       "w":  4,
+                                       "x":  5,
+                                       "h":  4
+                                   },
+                       "id":  11,
+                       "options":  {
+                                       "textMode":  "value",
+                                       "wideLayout":  true,
+                                       "graphMode":  "none",
+                                       "reduceOptions":  {
+                                                             "values":  false,
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  ""
+                                                         },
+                                       "justifyMode":  "center",
+                                       "orientation":  "auto",
+                                       "colorMode":  "background"
+                                   },
+                       "targets":  [
+                                       {
+                                           "expr":  "probe_success{job=\"service-health\",service=\"Aviat\"}",
+                                           "editorMode":  "code",
+                                           "instant":  true,
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "prometheus"
+                                                          },
+                                           "refId":  "A",
+                                           "legendFormat":  "__auto",
+                                           "range":  false
+                                       }
+                                   ],
+                       "title":  "Aviat",
+                       "type":  "stat"
+                   },
+                   {
+                       "gridPos":  {
+                                       "y":  12,
+                                       "w":  4,
+                                       "x":  5,
+                                       "h":  2
+                                   },
+                       "id":  12,
+                       "options":  {
+                                       "content":  "**IP:** 155.15.59.4",
+                                       "mode":  "markdown"
+                                   },
+                       "title":  "Aviat IP",
+                       "type":  "text"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "prometheus"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "green"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  30,
+                                                                                                 "color":  "yellow"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  80,
+                                                                                                 "color":  "red"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           },
+                                                            "unit":  "ms",
+                                                            "decimals":  1
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  14,
+                                       "w":  4,
+                                       "x":  5,
+                                       "h":  4
+                                   },
+                       "id":  13,
+                       "options":  {
+                                       "reduceOptions":  {
+                                                             "values":  false,
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  ""
+                                                         },
+                                       "sizing":  "auto",
+                                       "minVizWidth":  0,
+                                       "showThresholdLabels":  false,
+                                       "minVizHeight":  10,
+                                       "showThresholdMarkers":  true,
+                                       "orientation":  "horizontal"
+                                   },
+                       "targets":  [
+                                       {
+                                           "expr":  "probe_duration_seconds{job=\"service-health\",service=\"Aviat\"} * 1000",
+                                           "editorMode":  "code",
+                                           "instant":  true,
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "prometheus"
+                                                          },
+                                           "refId":  "A",
+                                           "legendFormat":  "__auto",
+                                           "range":  false
+                                       }
+                                   ],
+                       "title":  "Aviat LATENCY",
+                       "type":  "gauge"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "prometheus"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "green"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  1,
+                                                                                                 "color":  "yellow"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  5,
+                                                                                                 "color":  "red"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           },
+                                                            "unit":  "percent",
+                                                            "decimals":  1
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  18,
+                                       "w":  4,
+                                       "x":  5,
+                                       "h":  4
+                                   },
+                       "id":  14,
+                       "options":  {
+                                       "reduceOptions":  {
+                                                             "values":  false,
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  ""
+                                                         },
+                                       "sizing":  "auto",
+                                       "minVizWidth":  0,
+                                       "showThresholdLabels":  false,
+                                       "minVizHeight":  10,
+                                       "showThresholdMarkers":  true,
+                                       "orientation":  "horizontal"
+                                   },
+                       "targets":  [
+                                       {
+                                           "expr":  "(1 - probe_success{job=\"service-health\",service=\"Aviat\"}) * 100",
+                                           "editorMode":  "code",
+                                           "instant":  true,
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "prometheus"
+                                                          },
+                                           "refId":  "A",
+                                           "legendFormat":  "__auto",
+                                           "range":  false
+                                       }
+                                   ],
+                       "title":  "Aviat LOSS",
+                       "type":  "gauge"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "prometheus"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "green"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  10,
+                                                                                                 "color":  "yellow"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  25,
+                                                                                                 "color":  "red"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           },
+                                                            "unit":  "ms",
+                                                            "decimals":  1
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  22,
+                                       "w":  4,
+                                       "x":  5,
+                                       "h":  4
+                                   },
+                       "id":  15,
+                       "options":  {
+                                       "reduceOptions":  {
+                                                             "values":  false,
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  ""
+                                                         },
+                                       "sizing":  "auto",
+                                       "minVizWidth":  0,
+                                       "showThresholdLabels":  false,
+                                       "minVizHeight":  10,
+                                       "showThresholdMarkers":  true,
+                                       "orientation":  "horizontal"
+                                   },
+                       "targets":  [
+                                       {
+                                           "expr":  "stddev_over_time(probe_duration_seconds{job=\"service-health\",service=\"Aviat\"}[1m]) * 1000",
+                                           "editorMode":  "code",
+                                           "instant":  true,
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "prometheus"
+                                                          },
+                                           "refId":  "A",
+                                           "legendFormat":  "__auto",
+                                           "range":  false
+                                       }
+                                   ],
+                       "title":  "Aviat JITTER",
+                       "type":  "gauge"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "prometheus"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "unit":  "none",
+                                                            "decimals":  0,
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "red"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  1,
+                                                                                                 "color":  "green"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           },
+                                                            "mappings":  [
+                                                                             {
+                                                                                 "options":  {
+                                                                                                 "1":  {
+                                                                                                           "text":  "UP",
+                                                                                                           "color":  "green"
+                                                                                                       },
+                                                                                                 "0":  {
+                                                                                                           "text":  "DOWN",
+                                                                                                           "color":  "red"
+                                                                                                       }
+                                                                                             },
+                                                                                 "type":  "value"
+                                                                             }
+                                                                         ]
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  8,
+                                       "w":  4,
+                                       "x":  10,
+                                       "h":  4
+                                   },
+                       "id":  16,
+                       "options":  {
+                                       "textMode":  "value",
+                                       "wideLayout":  true,
+                                       "graphMode":  "none",
+                                       "reduceOptions":  {
+                                                             "values":  false,
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  ""
+                                                         },
+                                       "justifyMode":  "center",
+                                       "orientation":  "auto",
+                                       "colorMode":  "background"
+                                   },
+                       "targets":  [
+                                       {
+                                           "expr":  "probe_success{job=\"service-health\",service=\"PPPoE\"}",
+                                           "editorMode":  "code",
+                                           "instant":  true,
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "prometheus"
+                                                          },
+                                           "refId":  "A",
+                                           "legendFormat":  "__auto",
+                                           "range":  false
+                                       }
+                                   ],
+                       "title":  "PPPoE",
+                       "type":  "stat"
+                   },
+                   {
+                       "gridPos":  {
+                                       "y":  12,
+                                       "w":  4,
+                                       "x":  10,
+                                       "h":  2
+                                   },
+                       "id":  17,
+                       "options":  {
+                                       "content":  "**IP:** 10.0.25.247",
+                                       "mode":  "markdown"
+                                   },
+                       "title":  "PPPoE IP",
+                       "type":  "text"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "prometheus"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "green"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  30,
+                                                                                                 "color":  "yellow"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  80,
+                                                                                                 "color":  "red"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           },
+                                                            "unit":  "ms",
+                                                            "decimals":  1
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  14,
+                                       "w":  4,
+                                       "x":  10,
+                                       "h":  4
+                                   },
+                       "id":  18,
+                       "options":  {
+                                       "reduceOptions":  {
+                                                             "values":  false,
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  ""
+                                                         },
+                                       "sizing":  "auto",
+                                       "minVizWidth":  0,
+                                       "showThresholdLabels":  false,
+                                       "minVizHeight":  10,
+                                       "showThresholdMarkers":  true,
+                                       "orientation":  "horizontal"
+                                   },
+                       "targets":  [
+                                       {
+                                           "expr":  "probe_duration_seconds{job=\"service-health\",service=\"PPPoE\"} * 1000",
+                                           "editorMode":  "code",
+                                           "instant":  true,
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "prometheus"
+                                                          },
+                                           "refId":  "A",
+                                           "legendFormat":  "__auto",
+                                           "range":  false
+                                       }
+                                   ],
+                       "title":  "PPPoE LATENCY",
+                       "type":  "gauge"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "prometheus"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "green"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  1,
+                                                                                                 "color":  "yellow"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  5,
+                                                                                                 "color":  "red"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           },
+                                                            "unit":  "percent",
+                                                            "decimals":  1
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  18,
+                                       "w":  4,
+                                       "x":  10,
+                                       "h":  4
+                                   },
+                       "id":  19,
+                       "options":  {
+                                       "reduceOptions":  {
+                                                             "values":  false,
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  ""
+                                                         },
+                                       "sizing":  "auto",
+                                       "minVizWidth":  0,
+                                       "showThresholdLabels":  false,
+                                       "minVizHeight":  10,
+                                       "showThresholdMarkers":  true,
+                                       "orientation":  "horizontal"
+                                   },
+                       "targets":  [
+                                       {
+                                           "expr":  "(1 - probe_success{job=\"service-health\",service=\"PPPoE\"}) * 100",
+                                           "editorMode":  "code",
+                                           "instant":  true,
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "prometheus"
+                                                          },
+                                           "refId":  "A",
+                                           "legendFormat":  "__auto",
+                                           "range":  false
+                                       }
+                                   ],
+                       "title":  "PPPoE LOSS",
+                       "type":  "gauge"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "prometheus"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "green"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  10,
+                                                                                                 "color":  "yellow"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  25,
+                                                                                                 "color":  "red"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           },
+                                                            "unit":  "ms",
+                                                            "decimals":  1
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  22,
+                                       "w":  4,
+                                       "x":  10,
+                                       "h":  4
+                                   },
+                       "id":  20,
+                       "options":  {
+                                       "reduceOptions":  {
+                                                             "values":  false,
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  ""
+                                                         },
+                                       "sizing":  "auto",
+                                       "minVizWidth":  0,
+                                       "showThresholdLabels":  false,
+                                       "minVizHeight":  10,
+                                       "showThresholdMarkers":  true,
+                                       "orientation":  "horizontal"
+                                   },
+                       "targets":  [
+                                       {
+                                           "expr":  "stddev_over_time(probe_duration_seconds{job=\"service-health\",service=\"PPPoE\"}[1m]) * 1000",
+                                           "editorMode":  "code",
+                                           "instant":  true,
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "prometheus"
+                                                          },
+                                           "refId":  "A",
+                                           "legendFormat":  "__auto",
+                                           "range":  false
+                                       }
+                                   ],
+                       "title":  "PPPoE JITTER",
+                       "type":  "gauge"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "prometheus"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "unit":  "none",
+                                                            "decimals":  0,
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "red"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  1,
+                                                                                                 "color":  "green"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           },
+                                                            "mappings":  [
+                                                                             {
+                                                                                 "options":  {
+                                                                                                 "1":  {
+                                                                                                           "text":  "UP",
+                                                                                                           "color":  "green"
+                                                                                                       },
+                                                                                                 "0":  {
+                                                                                                           "text":  "DOWN",
+                                                                                                           "color":  "red"
+                                                                                                       }
+                                                                                             },
+                                                                                 "type":  "value"
+                                                                             }
+                                                                         ]
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  8,
+                                       "w":  4,
+                                       "x":  15,
+                                       "h":  4
+                                   },
+                       "id":  21,
+                       "options":  {
+                                       "textMode":  "value",
+                                       "wideLayout":  true,
+                                       "graphMode":  "none",
+                                       "reduceOptions":  {
+                                                             "values":  false,
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  ""
+                                                         },
+                                       "justifyMode":  "center",
+                                       "orientation":  "auto",
+                                       "colorMode":  "background"
+                                   },
+                       "targets":  [
+                                       {
+                                           "expr":  "probe_success{job=\"service-health\",service=\"DNS\"}",
+                                           "editorMode":  "code",
+                                           "instant":  true,
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "prometheus"
+                                                          },
+                                           "refId":  "A",
+                                           "legendFormat":  "__auto",
+                                           "range":  false
+                                       }
+                                   ],
+                       "title":  "DNS",
+                       "type":  "stat"
+                   },
+                   {
+                       "gridPos":  {
+                                       "y":  12,
+                                       "w":  4,
+                                       "x":  15,
+                                       "h":  2
+                                   },
+                       "id":  22,
+                       "options":  {
+                                       "content":  "**IP:** 10.0.25.10",
+                                       "mode":  "markdown"
+                                   },
+                       "title":  "DNS IP",
+                       "type":  "text"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "prometheus"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "green"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  30,
+                                                                                                 "color":  "yellow"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  80,
+                                                                                                 "color":  "red"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           },
+                                                            "unit":  "ms",
+                                                            "decimals":  1
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  14,
+                                       "w":  4,
+                                       "x":  15,
+                                       "h":  4
+                                   },
+                       "id":  23,
+                       "options":  {
+                                       "reduceOptions":  {
+                                                             "values":  false,
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  ""
+                                                         },
+                                       "sizing":  "auto",
+                                       "minVizWidth":  0,
+                                       "showThresholdLabels":  false,
+                                       "minVizHeight":  10,
+                                       "showThresholdMarkers":  true,
+                                       "orientation":  "horizontal"
+                                   },
+                       "targets":  [
+                                       {
+                                           "expr":  "probe_duration_seconds{job=\"service-health\",service=\"DNS\"} * 1000",
+                                           "editorMode":  "code",
+                                           "instant":  true,
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "prometheus"
+                                                          },
+                                           "refId":  "A",
+                                           "legendFormat":  "__auto",
+                                           "range":  false
+                                       }
+                                   ],
+                       "title":  "DNS LATENCY",
+                       "type":  "gauge"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "prometheus"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "green"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  1,
+                                                                                                 "color":  "yellow"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  5,
+                                                                                                 "color":  "red"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           },
+                                                            "unit":  "percent",
+                                                            "decimals":  1
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  18,
+                                       "w":  4,
+                                       "x":  15,
+                                       "h":  4
+                                   },
+                       "id":  24,
+                       "options":  {
+                                       "reduceOptions":  {
+                                                             "values":  false,
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  ""
+                                                         },
+                                       "sizing":  "auto",
+                                       "minVizWidth":  0,
+                                       "showThresholdLabels":  false,
+                                       "minVizHeight":  10,
+                                       "showThresholdMarkers":  true,
+                                       "orientation":  "horizontal"
+                                   },
+                       "targets":  [
+                                       {
+                                           "expr":  "(1 - probe_success{job=\"service-health\",service=\"DNS\"}) * 100",
+                                           "editorMode":  "code",
+                                           "instant":  true,
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "prometheus"
+                                                          },
+                                           "refId":  "A",
+                                           "legendFormat":  "__auto",
+                                           "range":  false
+                                       }
+                                   ],
+                       "title":  "DNS LOSS",
+                       "type":  "gauge"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "prometheus"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "green"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  10,
+                                                                                                 "color":  "yellow"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  25,
+                                                                                                 "color":  "red"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           },
+                                                            "unit":  "ms",
+                                                            "decimals":  1
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  22,
+                                       "w":  4,
+                                       "x":  15,
+                                       "h":  4
+                                   },
+                       "id":  25,
+                       "options":  {
+                                       "reduceOptions":  {
+                                                             "values":  false,
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  ""
+                                                         },
+                                       "sizing":  "auto",
+                                       "minVizWidth":  0,
+                                       "showThresholdLabels":  false,
+                                       "minVizHeight":  10,
+                                       "showThresholdMarkers":  true,
+                                       "orientation":  "horizontal"
+                                   },
+                       "targets":  [
+                                       {
+                                           "expr":  "stddev_over_time(probe_duration_seconds{job=\"service-health\",service=\"DNS\"}[1m]) * 1000",
+                                           "editorMode":  "code",
+                                           "instant":  true,
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "prometheus"
+                                                          },
+                                           "refId":  "A",
+                                           "legendFormat":  "__auto",
+                                           "range":  false
+                                       }
+                                   ],
+                       "title":  "DNS JITTER",
+                       "type":  "gauge"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "prometheus"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "unit":  "none",
+                                                            "decimals":  0,
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "red"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  1,
+                                                                                                 "color":  "green"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           },
+                                                            "mappings":  [
+                                                                             {
+                                                                                 "options":  {
+                                                                                                 "1":  {
+                                                                                                           "text":  "UP",
+                                                                                                           "color":  "green"
+                                                                                                       },
+                                                                                                 "0":  {
+                                                                                                           "text":  "DOWN",
+                                                                                                           "color":  "red"
+                                                                                                       }
+                                                                                             },
+                                                                                 "type":  "value"
+                                                                             }
+                                                                         ]
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  8,
+                                       "w":  4,
+                                       "x":  20,
+                                       "h":  4
+                                   },
+                       "id":  26,
+                       "options":  {
+                                       "textMode":  "value",
+                                       "wideLayout":  true,
+                                       "graphMode":  "none",
+                                       "reduceOptions":  {
+                                                             "values":  false,
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  ""
+                                                         },
+                                       "justifyMode":  "center",
+                                       "orientation":  "auto",
+                                       "colorMode":  "background"
+                                   },
+                       "targets":  [
+                                       {
+                                           "expr":  "probe_success{job=\"service-health\",service=\"PfSense\"}",
+                                           "editorMode":  "code",
+                                           "instant":  true,
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "prometheus"
+                                                          },
+                                           "refId":  "A",
+                                           "legendFormat":  "__auto",
+                                           "range":  false
+                                       }
+                                   ],
+                       "title":  "PfSense",
+                       "type":  "stat"
+                   },
+                   {
+                       "gridPos":  {
+                                       "y":  12,
+                                       "w":  4,
+                                       "x":  20,
+                                       "h":  2
+                                   },
+                       "id":  27,
+                       "options":  {
+                                       "content":  "**IP:** 112.24.30.4",
+                                       "mode":  "markdown"
+                                   },
+                       "title":  "PfSense IP",
+                       "type":  "text"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "prometheus"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "green"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  30,
+                                                                                                 "color":  "yellow"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  80,
+                                                                                                 "color":  "red"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           },
+                                                            "unit":  "ms",
+                                                            "decimals":  1
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  14,
+                                       "w":  4,
+                                       "x":  20,
+                                       "h":  4
+                                   },
+                       "id":  28,
+                       "options":  {
+                                       "reduceOptions":  {
+                                                             "values":  false,
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  ""
+                                                         },
+                                       "sizing":  "auto",
+                                       "minVizWidth":  0,
+                                       "showThresholdLabels":  false,
+                                       "minVizHeight":  10,
+                                       "showThresholdMarkers":  true,
+                                       "orientation":  "horizontal"
+                                   },
+                       "targets":  [
+                                       {
+                                           "expr":  "probe_duration_seconds{job=\"service-health\",service=\"PfSense\"} * 1000",
+                                           "editorMode":  "code",
+                                           "instant":  true,
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "prometheus"
+                                                          },
+                                           "refId":  "A",
+                                           "legendFormat":  "__auto",
+                                           "range":  false
+                                       }
+                                   ],
+                       "title":  "PfSense LATENCY",
+                       "type":  "gauge"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "prometheus"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "green"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  1,
+                                                                                                 "color":  "yellow"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  5,
+                                                                                                 "color":  "red"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           },
+                                                            "unit":  "percent",
+                                                            "decimals":  1
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  18,
+                                       "w":  4,
+                                       "x":  20,
+                                       "h":  4
+                                   },
+                       "id":  29,
+                       "options":  {
+                                       "reduceOptions":  {
+                                                             "values":  false,
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  ""
+                                                         },
+                                       "sizing":  "auto",
+                                       "minVizWidth":  0,
+                                       "showThresholdLabels":  false,
+                                       "minVizHeight":  10,
+                                       "showThresholdMarkers":  true,
+                                       "orientation":  "horizontal"
+                                   },
+                       "targets":  [
+                                       {
+                                           "expr":  "(1 - probe_success{job=\"service-health\",service=\"PfSense\"}) * 100",
+                                           "editorMode":  "code",
+                                           "instant":  true,
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "prometheus"
+                                                          },
+                                           "refId":  "A",
+                                           "legendFormat":  "__auto",
+                                           "range":  false
+                                       }
+                                   ],
+                       "title":  "PfSense LOSS",
+                       "type":  "gauge"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "prometheus",
+                                          "uid":  "prometheus"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "green"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  10,
+                                                                                                 "color":  "yellow"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  25,
+                                                                                                 "color":  "red"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           },
+                                                            "unit":  "ms",
+                                                            "decimals":  1
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "y":  22,
+                                       "w":  4,
+                                       "x":  20,
+                                       "h":  4
+                                   },
+                       "id":  30,
+                       "options":  {
+                                       "reduceOptions":  {
+                                                             "values":  false,
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  ""
+                                                         },
+                                       "sizing":  "auto",
+                                       "minVizWidth":  0,
+                                       "showThresholdLabels":  false,
+                                       "minVizHeight":  10,
+                                       "showThresholdMarkers":  true,
+                                       "orientation":  "horizontal"
+                                   },
+                       "targets":  [
+                                       {
+                                           "expr":  "stddev_over_time(probe_duration_seconds{job=\"service-health\",service=\"PfSense\"}[1m]) * 1000",
+                                           "editorMode":  "code",
+                                           "instant":  true,
+                                           "datasource":  {
+                                                              "type":  "prometheus",
+                                                              "uid":  "prometheus"
+                                                          },
+                                           "refId":  "A",
+                                           "legendFormat":  "__auto",
+                                           "range":  false
+                                       }
+                                   ],
+                       "title":  "PfSense JITTER",
+                       "type":  "gauge"
+                   }
+               ],
+    "refresh":  "5s",
+    "schemaVersion":  39,
+    "style":  "dark",
+    "tags":  [
+                 "noc",
+                 "gauge",
+                 "services",
+                 "rebuilt"
+             ],
+    "templating":  {
+                       "list":  [
+
+                                ]
+                   },
+    "time":  {
+                 "to":  "now",
+                 "from":  "now-5m"
+             },
+    "timepicker":  {
+
+                   },
+    "timezone":  "",
+    "title":  "NOC - Enterprise Service Top Bar",
+    "uid":  "b3152cd0-3bf3-499f-9427-3c52f8206c4c",
+    "version":  0,
+    "weekStart":  ""
+}
