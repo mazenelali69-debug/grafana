@@ -1,4 +1,4 @@
-global:
+﻿global:
   scrape_interval: 30s
   evaluation_interval: 15s
 
@@ -8,7 +8,30 @@ rule_files:
 scrape_configs:
   - job_name: "snmp-core"
     scrape_interval: 30s
-    scrape_timeout: 10s
+    scrape_timeout: 25s
+    metrics_path: /snmp
+    params:
+      module: [if_mib_uptime]
+      auth: [public_v2]
+    file_sd_configs:
+      - files:
+          - C:/noc-stack/prometheus/targets/snmp-core.json
+        refresh_interval: 30s
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [monitor_type]
+        target_label: monitor_type
+      - source_labels: [target_group]
+        target_label: target_group
+      - target_label: __address__
+        replacement: localhost:9116
+      - source_labels: [__param_target]
+        target_label: instance
+
+  - job_name: "snmp-traffic"
+    scrape_interval: 30s
+    scrape_timeout: 25s
     metrics_path: /snmp
     params:
       module: [if_mib]
@@ -50,3 +73,6 @@ scrape_configs:
         replacement: localhost:9115
       - source_labels: [__param_target]
         target_label: instance
+
+
+

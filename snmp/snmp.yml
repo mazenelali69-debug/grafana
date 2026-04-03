@@ -1,4 +1,4 @@
-# WARNING: This file was auto-generated using snmp_exporter generator, manual changes will be lost.
+﻿# WARNING: This file was auto-generated using snmp_exporter generator, manual changes will be lost.
 auths:
   public_v1:
     community: public
@@ -23731,6 +23731,15 @@ modules:
         labelname: ifName
         oid: 1.3.6.1.2.1.31.1.1.1.1
         type: DisplayString
+  if_mib_uptime:
+    walk:
+    - 1.3.6.1.2.1.1.3
+    - 1.3.6.1.2.1.2
+    - 1.3.6.1.2.1.31.1.1
+    metrics:
+    - name: sysUpTimeInstance
+      oid: 1.3.6.1.2.1.1.3.0
+      type: gauge
   infrapower_pdu:
     walk:
     - 1.3.6.1.4.1.34550.20.2.1.1.1.1
