@@ -13,3 +13,13 @@ backup-*/
 *-debug.log
 grafana/data/
 prometheus/data/
+grafana/bin/
+prometheus/*.exe
+blackbox/**/*.exe
+*.bak
+*.backup-*
+*.fix-encoding-*
+*.custom-backup-*
+*.final-fix-*
+*.glow-backup-*
+*.neon-backup-*
