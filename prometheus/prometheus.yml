@@ -1,64 +1,52 @@
-﻿global:
+global:
   scrape_interval: 30s
-  evaluation_interval: 30s
+  evaluation_interval: 15s
+
+rule_files:
+  - alert.rules.yml
 
 scrape_configs:
   - job_name: "snmp-core"
+    scrape_interval: 30s
+    scrape_timeout: 10s
     metrics_path: /snmp
     params:
       module: [if_mib]
       auth: [public_v2]
-    static_configs:
-      - targets:
-          - 88.88.88.254
-          - 88.88.88.253
-          - 88.88.88.252
-          - 88.88.88.251
-          - 10.88.88.254
-          - 155.15.59.4
-          - 88.88.88.249
-          - 88.88.88.250
-          - 88.88.88.10
-          - 88.88.88.11
-          - 88.88.88.12
-          - 88.88.88.13
-          - 88.88.88.9
-          - 88.88.88.4
-          - 88.88.88.5
-          - 88.88.88.6
-          - 88.88.88.15
-          - 88.88.88.7
-          - 88.88.88.8
-          - 10.88.88.253
-          - 10.88.88.252
-          - 10.88.88.251
+    file_sd_configs:
+      - files:
+          - C:/noc-stack/prometheus/targets/snmp-core.json
+        refresh_interval: 30s
     relabel_configs:
       - source_labels: [__address__]
         target_label: __param_target
+      - source_labels: [monitor_type]
+        target_label: monitor_type
+      - source_labels: [target_group]
+        target_label: target_group
       - target_label: __address__
         replacement: localhost:9116
       - source_labels: [__param_target]
         target_label: instance
 
   - job_name: "service-health"
+    scrape_interval: 10s
+    scrape_timeout: 5s
     metrics_path: /probe
     params:
       module: [icmp]
-    static_configs:
-      - targets:
-          - 155.15.59.1
-          - 155.15.59.4
-          - 88.88.88.254
-          - 10.0.25.10
-          - 10.0.25.247
-          - 10.0.25.18
-          - 112.30.24.1
-          - 112.24.30.4
+    file_sd_configs:
+      - files:
+          - C:/noc-stack/prometheus/targets/service-health.json
+        refresh_interval: 15s
     relabel_configs:
       - source_labels: [__address__]
         target_label: __param_target
+      - source_labels: [monitor_type]
+        target_label: monitor_type
+      - source_labels: [target_group]
+        target_label: target_group
       - target_label: __address__
         replacement: localhost:9115
       - source_labels: [__param_target]
         target_label: instance
-

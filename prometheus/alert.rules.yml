@@ -1,30 +1,62 @@
 ﻿groups:
-- name: noc-alerts
-  rules:
+  - name: noc-core-alerts
+    rules:
+      - alert: TargetDown
+        expr: up == 0
+        for: 2m
+        labels:
+          severity: critical
+          scope: noc
+        annotations:
+          summary: "Target down: {{ $labels.job }} / {{ $labels.instance }}"
+          description: "Prometheus cannot scrape {{ $labels.instance }} in job {{ $labels.job }} for 2 minutes."
 
-  - alert: ServiceDown
-    expr: probe_success == 0
-    for: 30s
-    labels:
-      severity: critical
-    annotations:
-      summary: "Service DOWN"
-      description: "{{ \.service }} is DOWN ({{ \.instance }})"
+      - alert: IcmpProbeFailing
+        expr: probe_success{job="service-health"} == 0
+        for: 2m
+        labels:
+          severity: critical
+          scope: noc
+        annotations:
+          summary: "ICMP probe failing: {{ $labels.instance }}"
+          description: "Blackbox ICMP probe is failing for {{ $labels.instance }}."
 
-  - alert: HighLatency
-    expr: avg_over_time(probe_duration_seconds[1m]) * 1000 > 100
-    for: 1m
-    labels:
-      severity: warning
-    annotations:
-      summary: "High Latency"
-      description: "{{ \.service }} latency > 100ms"
+      - alert: IcmpIntermittentLoss
+        expr: avg_over_time(probe_success{job="service-health"}[5m]) < 0.8
+        for: 5m
+        labels:
+          severity: warning
+          scope: noc
+        annotations:
+          summary: "Intermittent ICMP loss: {{ $labels.instance }}"
+          description: "Probe success average is below 80% for {{ $labels.instance }} over 5 minutes."
 
-  - alert: PacketLoss
-    expr: (1 - probe_success) > 0
-    for: 1m
-    labels:
-      severity: warning
-    annotations:
-      summary: "Packet Loss"
-      description: "{{ \.service }} has packet loss"
+      - alert: HighProbeLatency
+        expr: probe_duration_seconds{job="service-health"} > 0.35
+        for: 5m
+        labels:
+          severity: warning
+          scope: noc
+        annotations:
+          summary: "High probe latency: {{ $labels.instance }}"
+          description: "Probe duration is above 350ms for {{ $labels.instance }} for 5 minutes."
+
+      - alert: SnmpCollectionSlow
+        expr: scrape_duration_seconds{job="snmp-core"} > 8
+        for: 5m
+        labels:
+          severity: warning
+          scope: noc
+        annotations:
+          summary: "Slow SNMP scrape: {{ $labels.instance }}"
+          description: "SNMP scrape duration exceeded 8 seconds for {{ $labels.instance }}."
+
+      - alert: PrometheusTargetMissing
+        expr: absent(up{job="snmp-core"}) or absent(up{job="service-health"})
+        for: 5m
+        labels:
+          severity: critical
+          scope: noc
+        annotations:
+          summary: "Prometheus target set missing"
+          description: "One of the expected target groups is absent from Prometheus."
