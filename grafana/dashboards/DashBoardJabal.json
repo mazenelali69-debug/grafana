@@ -1,0 +1,11 @@
+﻿{
+  "id": null,
+  "uid": "c5c-jabal",
+  "title": "C5C Jabal Dashboard",
+  "tags": ["C5C", "Jabal", "NoComment"],
+  "timezone": "browser",
+  "schemaVersion": 38,
+  "version": 1,
+  "refresh": "5s",
+  "panels": []
+}
